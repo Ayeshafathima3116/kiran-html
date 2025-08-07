@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gap-8 {
+            gap: 2rem;
+        }
+
+        .gap-12 {
+            gap: 3rem;
+        }
+
+        /* Background */
+        .bg-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #dbeafe 50%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+            padding: 16px 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #2563eb, #4f46e5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        .nav-cta {
+            background: linear-gradient(to right, #2563eb, #4f46e5);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Welcome Section */
+        .welcome {
+            padding: 96px 24px 64px;
+        }
+
+        .welcome-card {
+            display: inline-block;
+            padding: 2rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            margin-bottom: 4rem;
+            transition: transform 0.1s ease-out;
+        }
+
+        .welcome h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 48rem;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .scroll-indicator:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Content Section */
+        .content {
+            padding: 80px 24px;
+        }
+
+        .about-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            padding: 4px 12px;
+            background: linear-gradient(to right, #dbeafe, #e0e7ff);
+            color: #1d4ed8;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Avatar */
+        .avatar-container {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar {
+            width: 256px;
+            height: 256px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #60a5fa, #4f46e5);
+            padding: 4px;
+            position: relative;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-placeholder {
+            width: 224px;
+            height: 224px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.75rem;
+            font-weight: bold;
+            color: #6b7280;
+        }
+
+        .floating-element-1 {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 48px;
+            height: 48px;
+            background: #fbbf24;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .floating-element-2 {
+            position: absolute;
+            bottom: -16px;
+            left: -16px;
+            width: 32px;
+            height: 32px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: bounce 2s infinite;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 80px 24px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .projects h3 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 4rem;
+        }
+
+        .project-card {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: scale(1.05);
+        }
+
+        .project-image {
+            height: 192px;
+            background: linear-gradient(135deg, #dbeafe, #c7d2fe);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .project-card h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .project-tag {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .tag-react {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .tag-node {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 64px 24px;
+        }
+
+        .footer h3 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .footer-intro {
+            color: #9ca3af;
+            max-width: 48rem;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .contact-email {
+            background: #2563eb;
+        }
+
+        .contact-email:hover {
+            background: #1d4ed8;
+        }
+
+        .contact-github {
+            background: #374151;
+        }
+
+        .contact-github:hover {
+            background: #1f2937;
+        }
+
+        .contact-linkedin {
+            background: #1e40af;
+        }
+
+        .contact-linkedin:hover {
+            background: #1d4ed8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40%, 43% {
+                transform: translateY(-30px);
+            }
+            70% {
+                transform: translateY(-15px);
+            }
+            90% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .welcome h2 {
+                font-size: 3.75rem;
+            }
+
+            .grid-cols-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .welcome {
+                padding: 80px 16px 48px;
+            }
+
+            .welcome h2 {
+                font-size: 2.5rem;
+            }
+
+            .welcome p {
+                font-size: 1.125rem;
+            }
+
+            .content {
+                padding: 60px 16px;
+            }
+
+            .projects {
+                padding: 60px 16px;
+            }
+
+            .footer {
+                padding: 48px 16px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .avatar {
+                width: 200px;
+                height: 200px;
+            }
+
+            .avatar-placeholder {
+                width: 176px;
+                height: 176px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <nav class="nav">
+                    <h1 class="logo">Kiran</h1>
+                    <div class="nav-links">
+                        <button class="nav-link" onclick="scrollToSection('welcome')">Welcome</button>
+                        <button class="nav-link" onclick="scrollToSection('content')">About</button>
+                        <button class="nav-link" onclick="scrollToSection('projects')">Projects</button>
+                        <button class="nav-cta" onclick="scrollToSection('contact')">Contact</button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section id="welcome" class="welcome">
+            <div class="container">
+                <div class="text-center">
+                    <div class="welcome-card" id="welcomeCard">
+                        <h2>Welcome</h2>
+                        <p>I'm a passionate developer creating beautiful, functional experiences that make a difference.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button class="scroll-indicator" onclick="scrollToSection('content')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6,9 12,15 18,9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section id="content" class="content">
+            <div class="container">
+                <div class="grid grid-cols-2 gap-12 items-center">
+                    <!-- About Content -->
+                    <div>
+                        <div class="about-card">
+                            <h3>About Me</h3>
+                            <p>I'm a full-stack developer with a passion for creating innovative solutions and beautiful user experiences. With expertise in modern web technologies, I bring ideas to life through clean, efficient code.</p>
+                            <p>My journey in development started with curiosity and has evolved into a love for crafting digital experiences that users truly enjoy.</p>
+                            
+                            <!-- Skills -->
+                            <div class="skills">
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">TypeScript</span>
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">UI/UX Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="avatar-container">
+                        <div class="avatar">
+                            <div class="avatar-inner">
+                                <div class="avatar-placeholder">
+                                    <span>JS</span>
+                                </div>
+                            </div>
+                            <div class="floating-element-1"></div>
+                            <div class="floating-element-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h3>Featured Projects</h3>
+                
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <span>Project 1</span>
+                        </div>
+                        <h4>Amazing Project 1</h4>
+                        <p>A beautiful application that showcases modern development practices and user-centered design.</p>
+                        <div class="project-footer">
+                            <div class="project-tags">
+                                <span class="project-tag tag-react">React</span>
+                                <span class="project-tag tag-node">Node.js</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m18 13 6-6-6-6"></path>
+                                <path d="M3 7h16"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <span>Project 2</span>
+                        </div>
+                        <h4>Amazing Project 2</h4>
+                        <p>A beautiful application that showcases modern development practices and user-centered design.</p>
+                        <div class="project-footer">
+                            <div class="project-tags">
+                                <span class="project-tag tag-react">React</span>
+                                <span class="project-tag tag-node">Node.js</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m18 13 6-6-6-6"></path>
+                                <path d="M3 7h16"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <span>Project 3</span>
+                        </div>
+                        <h4>Amazing Project 3</h4>
+                        <p>A beautiful application that showcases modern development practices and user-centered design.</p>
+                        <div class="project-footer">
+                            <div class="project-tags">
+                                <span class="project-tag tag-react">React</span>
+                                <span class="project-tag tag-node">Node.js</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m18 13 6-6-6-6"></path>
+                                <path d="M3 7h16"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact" class="footer">
+            <div class="container">
+                <div class="text-center">
+                    <h3>Let's Connect</h3>
+                    <p class="footer-intro">
+                        I'm always interested in new opportunities and collaborations. 
+                        Feel free to reach out if you'd like to work together!
+                    </p>
+                </div>
+                
+                <div class="contact-links">
+                    <a href="mailto:hello@example.com" class="contact-link contact-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>Email Me</span>
+                    </a>
+                    <a href="#" class="contact-link contact-github">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="#" class="contact-link contact-linkedin">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>© 2024 Portfolio. Made with ❤️ and lots of coffee.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Parallax effect for welcome card
+        let scrollY = 0;
+        
+        function updateParallax() {
+            scrollY = window.scrollY;
+            const welcomeCard = document.getElementById('welcomeCard');
+            if (welcomeCard) {
+                welcomeCard.style.transform = `translateY(${scrollY * 0.1}px)`;
+            }
+        }
+
+        window.addEventListener('scroll', updateParallax);
+
+        // Add mobile menu toggle (basic functionality)
+        window.addEventListener('resize', function() {
+            // Add any responsive adjustments here if needed
+        });
+    </script>
+</body>
+</html>
